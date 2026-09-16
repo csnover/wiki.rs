@@ -301,22 +301,16 @@ impl<'input> Timeline<'input> {
         if self.bars.is_empty() {
             let mut index = 0;
             for plot in &data {
-                match &plot.bar {
-                    Some(PlotDataTarget::Bar(id)) => {
-                        self.bars.insert(
-                            to_ascii_lower(id),
-                            Bar {
-                                index,
-                                label: vec![TextSpan::Text(id)],
-                                link: None,
-                            },
-                        );
-                        index += 1;
-                    }
-                    Some(PlotDataTarget::BarSet(_)) => {
-                        return Err(Error::ImplicitBarset);
-                    }
-                    None => {}
+                if let Some(PlotDataTarget::Bar(id)) = &plot.bar {
+                    self.bars.insert(
+                        to_ascii_lower(id),
+                        Bar {
+                            index,
+                            label: vec![TextSpan::Text(id)],
+                            link: None,
+                        },
+                    );
+                    index += 1;
                 }
             }
         }
