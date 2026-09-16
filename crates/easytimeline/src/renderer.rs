@@ -295,7 +295,7 @@ where
         let half_max = self.max_bar_width / 2.0;
         self.plot_area.cross_start()
             + half_max
-            + match self.align_bars {
+            + match self.align_bars.for_orientation(self.plot_area.orientation) {
                 AlignBars::Early => norm_index * cross_len,
                 AlignBars::Late => {
                     let bars_h = len * self.max_bar_width;

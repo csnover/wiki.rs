@@ -129,6 +129,18 @@ enum AlignBars {
     Late,
 }
 
+impl AlignBars {
+    /// Returns the correct alignment for the given orientation.
+    #[inline]
+    fn for_orientation(self, orientation: Orientation) -> Self {
+        match orientation {
+            Orientation::Horizontal if matches!(self, Self::Early) => Self::Late,
+            Orientation::Horizontal if matches!(self, Self::Late) => Self::Early,
+            _ => self,
+        }
+    }
+}
+
 /// Item–container alignment.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 enum Alignment {
