@@ -461,6 +461,14 @@ enum PlotAreaEnd {
 }
 
 impl PlotAreaEnd {
+    /// Converts an end coordinate into an absolute inset.
+    fn into_inset(self, len: f64) -> f64 {
+        match self {
+            PlotAreaEnd::Inset(inset) => inset.into_abs(len),
+            PlotAreaEnd::Size(size) => len - size.into_abs(len),
+        }
+    }
+
     /// Converts an end coordinate into an absolute length (width/height).
     fn into_len(self, start: f64, len: f64) -> f64 {
         match self {

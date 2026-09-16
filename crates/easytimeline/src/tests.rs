@@ -46,6 +46,7 @@ run_tests! {
     history_of_computing,
     mcdonnell_douglas_md_11,
     secretary_of_state_for_defence,
+    stasi,
     tabs,
     timeline_of_lighting_technology,
     vertical,

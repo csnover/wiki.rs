@@ -76,29 +76,37 @@ where
     /// Creates a new renderer for the given `timeline`, using the given
     /// `translate` function for processing text spans.
     fn new(timeline: Timeline<'input>, translate: &'input TFn) -> Result<Self> {
+        let (Some(left), Some(top), Some(right), Some(bottom)) = (
+            timeline.plot_area.left,
+            timeline.plot_area.top,
+            timeline.plot_area.right,
+            timeline.plot_area.bottom,
+        ) else {
+            return Err(Error::PlotArea);
+        };
+
+        // In the original extension, the number of bars used for calculating
+        // the auto-dimensions seems to have always been off by one (-1).
         let image_dims = match timeline.image_size {
-            Some(ImageSize::AutoHeight { bar, width }) => Dims(
-                width,
-                bar * timeline.bar_count as f64,
-                timeline.time_axis.orientation,
-            ),
-            Some(ImageSize::AutoWidth { bar, height }) => Dims(
-                bar * timeline.bar_count as f64,
-                height,
-                timeline.time_axis.orientation,
-            ),
+            Some(ImageSize::AutoHeight { bar, width }) => {
+                let height = bar * timeline.bar_count.saturating_sub(1) as f64;
+                let bottom = bottom.into_abs(height);
+                let top = top.into_inset(height);
+                Dims(width, height + bottom + top, timeline.time_axis.orientation)
+            }
+            Some(ImageSize::AutoWidth { bar, height }) => {
+                let width = bar * timeline.bar_count.saturating_sub(1) as f64;
+                let left = left.into_abs(width);
+                let right = right.into_inset(width);
+                Dims(width + left + right, height, timeline.time_axis.orientation)
+            }
             Some(ImageSize::Fixed { width, height }) => {
                 Dims(width, height, timeline.time_axis.orientation)
             }
             None => return Err(Error::ImageSize),
         };
 
-        let plot_area = if let (Some(left), Some(top), Some(right), Some(bottom)) = (
-            timeline.plot_area.left,
-            timeline.plot_area.top,
-            timeline.plot_area.right,
-            timeline.plot_area.bottom,
-        ) {
+        let plot_area = {
             let left = left.into_abs(image_dims.width());
             let bottom = bottom.into_abs(image_dims.height());
             let width = right.into_len(left, image_dims.width());
@@ -110,8 +118,6 @@ where
                 height,
                 timeline.time_axis.orientation,
             )
-        } else {
-            return Err(Error::PlotArea);
         };
 
         let max_bar_width = timeline.bar_layer.iter().fold(0.0_f64, |width, plot| {

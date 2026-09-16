@@ -1,0 +1,34 @@
+
+ImageSize = width:800 height:auto barincrement:12
+PlotArea  = top:10 bottom:80 right:100 left:20
+AlignBars = late
+
+DateFormat = dd/mm/yyyy
+Period     = from:01/01/1950 till:01/01/1991
+TimeAxis   = orientation:horizontal
+ScaleMinor = unit:year increment:1 start:1950
+ScaleMajor = unit:year increment:5 start:1950
+
+Colors =
+  id:sed value:rgb(1,0,0)       legend:SED
+
+  id:gray1  value:gray(0.85)
+  id:gray2  value:gray(0.95)
+
+Legend     = columns:1 left:150 top:35 columnwidth:170
+
+TextData =
+  pos:(20,38) textcolor:black fontsize:M
+  text:"Political party:"
+
+BarData =
+  barset:PM
+
+PlotData =
+  width:5 align:left fontsize:S shift:(5,-4) anchor:till
+  barset:PM
+
+ from: 08/02/1950 till: 18/07/1953 color:sed text:"[[Wilhelm Zaisser|Zaisser]]" fontsize:10
+ from: 18/07/1953 till: 24/11/1955 color:sed text:"[[Ernst Wollweber|Wollweber]]" fontsize:10
+ from: 11/12/1957 till: 07/11/1989 color:sed text:"[[Erich Mielke|Mielke]]" fontsize:10
+ from: 18/11/1989 till: 11/01/1990 color:sed text:"[[Wolfgang Schwanitz|Schwanitz]]" fontsize:10
