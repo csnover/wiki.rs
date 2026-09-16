@@ -74,7 +74,7 @@ pub enum Error {
     ImplicitBarset,
     /// Script parsing error.
     #[error(transparent)]
-    Parse(#[from] peg::error::ParseError<peg::str::LineCol>),
+    Parse(#[from] SyntaxError),
     /// Missing one or more plot area dimensions.
     #[error("incomplete PlotArea")]
     PlotArea,
@@ -88,6 +88,8 @@ pub enum Error {
 
 /// A colour identifier.
 type ColorId<'input> = &'input str;
+/// A script parsing error.
+type SyntaxError = peg::error::ParseError<peg::str::LineCol>;
 /// A URL string.
 type Url<'input> = &'input str;
 

@@ -73,23 +73,33 @@ pub(super) fn parse<'a>(
     let mut cursor = 0;
     while cursor != input.len() {
         let (len, command) = grammar::easy_timeline::timeline(&input[cursor..], pen.date_format)
-            .map_err(|mut err| {
-                let mut offset = cursor + err.location.offset;
-                for delta in deltas
-                    .iter()
-                    .map_while(move |&(at, delta)| (at < offset).then_some(delta))
-                {
-                    offset = offset.strict_sub_signed(delta);
-                }
-                err.location = peg::Parse::position_repr(original, offset);
-                err
-            })?;
+            .map_err(|err| fixup_error_pos(original, deltas, cursor, err))?;
         // eprintln!("command: {command:#?}");
         pen.update_state(command)?;
         cursor += len;
     }
 
     Ok(pen)
+}
+
+/// Fixes up the position of a parser error so that it points to the correct
+/// uninterpolated position in the `original` source text by subtracting the
+/// interpolation `deltas` from the location of `err`.
+fn fixup_error_pos(
+    original: &str,
+    deltas: &[(usize, isize)],
+    base_offset: usize,
+    mut err: SyntaxError,
+) -> SyntaxError {
+    let mut offset = base_offset + err.location.offset;
+    for delta in deltas
+        .iter()
+        .map_while(move |&(at, delta)| (at < offset).then_some(delta))
+    {
+        offset = offset.strict_sub_signed(delta);
+    }
+    err.location = peg::Parse::position_repr(original, offset);
+    err
 }
 
 /// A timeline series identifier.
