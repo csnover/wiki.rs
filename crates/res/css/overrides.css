@@ -876,6 +876,10 @@ blockquote,
     margin-inline: 0;
 }
 
+.mod-gallery-right {
+    @apply --float-right;
+}
+
 /*= Template:Graphical timeline */
 
 [data-wiki-rs~=template-graphical-timeline] {
