@@ -239,7 +239,12 @@ where
         frame_id: VmString<'gc>,
     ) -> Result<VmString<'gc>, VmError<'gc>> {
         // log::trace!("mw.getFrameTitle({frame_id:?})");
-        Ok(ctx.intern(self.sp().name(frame_id.to_str()?)?.key().as_bytes()))
+        Ok(ctx.intern(
+            self.sp()
+                .name(frame_id.to_str()?)?
+                .prefixed_text()
+                .as_bytes(),
+        ))
     }
 
     /// Returns whether or not the engine is currently in save mode.
