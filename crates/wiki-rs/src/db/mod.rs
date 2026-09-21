@@ -310,6 +310,15 @@ static MODULE_CITATION_CS1: Hack = Hack::HorsePills(&[(
     "z = utilities.z;\nfor k, v in pairs(z) do\nz[k] = {}\nend",
 )]);
 
+/// A fix for 'Module:European and national party data'.
+///
+/// This module pukes if Wikidata is not available, which it never is in
+/// wiki.rs.
+static MODULE_EUROPEAN_AND_NATIONAL_PARTY_DATA: Hack = Hack::Lobotomy("
+local function noop(args) return '' end
+return { main = noop, eu_institution_seats = noop, test = noop, test2 = noop, test_wikidata_entries = noop }
+");
+
 /// A fix for 'Module:Footnotes/anchor id list'.
 ///
 /// This module misunderstands that Lua replacement strings are not the same as
@@ -446,6 +455,7 @@ static TEMPLATE_ROW_HOVER_HIGHLIGHT: Hack = Hack::Lobotomy("");
 /// some templates which are truly awful and should be discouraged from loading.
 static HACKS: phf::Map<&str, &Hack> = phf::phf_map! {
     "Module:Citation/CS1" => &MODULE_CITATION_CS1,
+    "Module:European and national party data" => &MODULE_EUROPEAN_AND_NATIONAL_PARTY_DATA,
     "Module:Footnotes/anchor id list" => &MODULE_FOOTNOTE_ANCHOR_ID_LIST,
     "Module:Hatnote list" => &MODULE_HATNOTE_LIST,
     "Module:Infobox" => &MODULE_INFOBOX,
