@@ -396,11 +396,7 @@ pub(crate) struct SearchQuery {
 /// The search results route handler.
 pub(crate) async fn search(
     State(state): State<AppState>,
-    Query(SearchQuery {
-        q: query,
-        page,
-        per_page,
-    }): Query<SearchQuery>,
+    Query(SearchQuery { q, page, per_page }): Query<SearchQuery>,
 ) -> Result<Response<Body>, Error> {
     #[derive(TemplateSimple)]
     #[template(path = "search.html")]
@@ -422,6 +418,8 @@ pub(crate) async fn search(
         /// Total number of results.
         total: usize,
     }
+
+    let query = html_escape::encode_double_quoted_attribute(&q);
 
     let (plain, query) = if let Ok(re) = regex::RegexBuilder::new(&query)
         .case_insensitive(true)
@@ -499,7 +497,7 @@ pub(crate) async fn search(
         page,
         page_count,
         per_page,
-        query: query.as_str(),
+        query: &q,
         results: &results[range],
         site: state.database.name(),
         total: results.len(),
