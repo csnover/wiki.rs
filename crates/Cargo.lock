@@ -1166,12 +1166,9 @@ dependencies = [
  "peg",
  "percent-encoding",
  "phf",
- "rayon",
  "regex",
  "schnellru",
  "serde",
- "serde_json",
- "serde_json_borrow",
  "thiserror 2.0.18",
  "time",
  "typed-builder",
@@ -1215,7 +1212,6 @@ dependencies = [
  "libwikitext-common",
  "phf",
  "serde_json",
- "serde_json_borrow",
 ]
 
 [[package]]
@@ -1255,7 +1251,6 @@ dependencies = [
  "regex",
  "serde-transcode",
  "serde_json",
- "serde_json_borrow",
  "unicode-normalization",
 ]
 

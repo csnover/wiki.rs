@@ -121,9 +121,7 @@ libwikitext-data = { path = "libwikitext-data" }
 libwikitext-lua = { path = "libwikitext-lua" }
 libwikitext-lua-gpl = { path = "libwikitext-lua-gpl" }
 libwikitext-parse = { path = "libwikitext-parse" }
-libwikitext-parse-gpl = { path = "libwikitext-parse-gpl" }
 libwikitext-render = { path = "libwikitext-render" }
-libwikitext-render-gpl = { path = "libwikitext-render-gpl" }
 log = "0.4"
 math-core = "0.6"
 md5 = "0.8"
