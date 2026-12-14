@@ -685,9 +685,9 @@ peg::parser! {pub(super) grammar easy_timeline() for str {
   { ScalePart::Unit(u) }
 
   rule scale_unit() -> ScaleUnit
-  = i("day") { ScaleUnit::Day }
-  / i("month") { ScaleUnit::Month }
-  / i("year") { ScaleUnit::Year }
+  = i("day") i("s")? { ScaleUnit::Day }
+  / i("month") i("s")? { ScaleUnit::Month }
+  / i("year") i("s")? { ScaleUnit::Year }
 
   //////////////
   // TextData //
