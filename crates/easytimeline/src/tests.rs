@@ -49,6 +49,7 @@ run_tests! {
     stasi,
     tabs,
     timeline_of_lighting_technology,
+    timeline_of_portable_macintoshes,
     vertical,
     wikimedia_growth,
 }

@@ -144,9 +144,12 @@ pub(super) struct Timeline<'input> {
     pub bar_count: usize,
     /// Accumulated timeline segments.
     pub bar_layer: Vec<Plot<'input>>,
-    /// Timeline series sets.
+    /// Timeline series sets. Each entry describes the index range of
+    /// [`Self::bars`] contained by a given bar set. Each bar set is at least
+    /// one bar in size, even if it contains no data.
     pub bar_sets: BarSets<'input>,
-    /// Timeline series…es.
+    /// Timeline series…es. Each bar represents a row (horizontal timeline) or
+    /// column (vertical timeline) in the timeline.
     pub bars: Bars<'input>,
     /// Canvas colour.
     pub canvas_color: Option<ColorId<'input>>,
@@ -255,8 +258,7 @@ impl<'input> Timeline<'input> {
 
     /// Adds new time series…es.
     fn update_bar_data(&mut self, bars: Vec<BarData<'input>>) {
-        let mut index = 0;
-        for bar in bars {
+        for (index, bar) in bars.into_iter().enumerate() {
             let key = bar.key();
             if let BarData::Bar { link, text, .. } = bar {
                 self.bars.insert(
@@ -267,9 +269,8 @@ impl<'input> Timeline<'input> {
                         link,
                     },
                 );
-                index += 1;
             } else {
-                self.bar_sets.insert(key, index..index);
+                self.bar_sets.insert(key, index..index + 1);
             }
         }
     }

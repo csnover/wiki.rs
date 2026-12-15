@@ -1,0 +1,302 @@
+DateFormat    = mm/dd/yyyy
+Define $now   = 06/01/2025
+Define $later = 06/01/2026
+Period        = from:07/01/1989 till:$later
+
+Define $skip       = at:end # Force a blank line
+Define $dayunknown = 15 # what day to use if it's actually not known
+
+ImageSize = width:1200 height:auto barincrement:22
+TimeAxis  = orientation:horizontal
+PlotArea  = right:5 left:20 bottom:120 top:5
+
+Colors =
+     id:bg        value:white
+     id:mp        value:rgb(0.9,0.9,1)   legend:Macintosh_Portable
+     id:mpa       value:rgb(0.85,0.85,1)
+     id:100       value:rgb(0.75,0.85,1) legend:PowerBook_100_series
+     id:100a      value:rgb(0.8,0.9,1)
+     id:duo       value:rgb(1,0.9,0.8)   legend:PowerBook_Duo
+     id:duoa      value:rgb(1,0.95,0.85)
+     id:500       value:rgb(0.6,0.9,1)   legend:PowerBook_500_series
+     id:500a     value:rgb(0.6,0.95,1)
+     id:x300       value:rgb(1,0.85,0.85) legend:PowerBook_x300_series
+     id:x400       value:rgb(0.95,0.8,0.75) legend:PowerBook_x400_series
+     id:pbg3      value:rgb(0.7,1,0.8)   legend:PowerBook_G3_series
+     id:pbg3a     value:rgb(0.8,1,0.9)
+     id:pbg4      value:rgb(0.2,0.9,0.6) legend:PowerBook_G4
+     id:pbg4a     value:rgb(0.4,1,0.5)
+     id:ibg3      value:rgb(1,0.96,0.7)  legend:iBook
+     id:ibg4      value:rgb(1,1,0.5)
+     id:mb1       value:rgb(0.9,0.7,0.8) legend:MacBook
+     id:mb2       value:rgb(0.9,0.6,0.8)
+     id:mba1      value:rgb(1,0.75,0.1)  legend:MacBook_Air_(Intel)
+     id:mba2      value:rgb(0.9,0.7,0.1)
+     id:mbp1      value:rgb(0.8,0.7,1)   legend:MacBook_Pro_(Intel)
+     id:mbp2      value:rgb(0.7,0.7,1)
+     id:mba3      value:rgb(0.4,0.55,0.9)  legend:MacBook_Air_(Apple_silicon)
+     id:mba4      value:rgb(0.5,0.65,1)
+     id:mbp3      value:rgb(0.9,0.25,0.4)   legend:MacBook_Pro_(Apple_silicon)
+     id:mbp4      value:rgb(1,0.35,0.5)
+     id:line      value:rgb(0.2,0.2,0.2)
+     id:lightline value:rgb(0.8,0.8,0.8)
+     id:lighttext value:rgb(0.5,0.5,0.5)
+     id:current   value:rgb(0.9,0.9,0.9) legend:Assuming_future_production
+     id:reference  value:rgb(0.95,0.95,0.95) legend:Reference_desktop_Macs/PDA
+     id:reference2  value:rgb(0.9,0.9,0.9)
+
+BackgroundColors = canvas:bg
+ScaleMajor = gridcolor:lighttext unit:year increment:1 start:01/01/1990
+ScaleMinor = gridcolor:lightline unit:months increment:6 start:07/01/1989
+Legend = orientation:vertical position:bottom columns:1
+
+BarData =
+  barset:main
+  barset:alt
+  barset:reference
+
+PlotData=
+  width:15 textcolor:black
+    shift:(5,-5) anchor:from fontsize:s
+
+  barset:main
+    color:mp from:09/20/1989 till:02/11/1991 text:"[[Macintosh Portable|Mac Portable]]"
+  barset:break
+    color:mpa from:02/11/1991 till:10/21/1991
+
+  barset:break
+    color:100 from:10/21/1991 till:08/03/1992 text:"[[PowerBook 100|100]]"
+    $skip
+    $skip
+    color:100a from:10/21/1991 till:08/03/1992 text:"[[PowerBook 140|140]]"
+    $skip
+    $skip
+    color:100a from:10/21/1991 till:10/19/1992 text:"[[PowerBook 170|170]]"
+
+  barset:break
+    color:duo from:10/19/1992 till:10/21/1993 text:"[[PowerBook Duo 210|210]]"
+    color:duo from:10/19/1992 till:07/27/1994 text:"[[PowerBook Duo 230|230]]"
+    $skip
+    color:100 from:08/03/1992 till:06/07/1993 text:"[[PowerBook 140|145]]"
+    color:100 from:10/19/1992 till:08/16/1993 text:"[[PowerBook 160|160]]"
+    color:100 from:02/10/1993 till:12/13/1993 text:"[[PowerBook 160|165c]]"
+    color:100 from:10/19/1992 till:05/16/1994 text:"[[PowerBook 180|180]]"
+
+  barset:break
+    color:duoa from:10/21/1993 till:05/16/1994 text:"[[PowerBook Duo|250]]"
+    $skip
+    color:duoa from:10/21/1993 till:05/16/1994 text:"[[PowerBook Duo|270c]]" shift: (-5,-5)
+    color:100a from:06/07/1993 till:07/18/1994 text:"[[PowerBook 140|145B]]"
+    color:100a from:08/16/1993 till:07/18/1994 text:"[[PowerBook 160|165]]"
+    $skip
+    $skip
+    color:100 from:06/07/1993 till:03/14/1994 text:"[[PowerBook 180|180c]]"
+
+  barset:break
+    color:duo from:05/16/1994 till:11/14/1994 text:"[[PowerBook Duo|280]]"
+    $skip
+    color:duo from:05/16/1994 till:01/14/1996 text:"[[PowerBook Duo|280c]]"
+    color:100 from:07/18/1994 till:10/14/1995 text:"[[PowerBook 150|150]]"
+    $skip
+    color:500a from:05/16/1994 till:06/10/1995 text:"[[PowerBook 500 series|520]]"
+    color:500 from:05/16/1994 till:09/16/1995 text:"[[PowerBook 500 series|520c]]"
+    color:500a from:05/16/1994 till:10/17/1994 text:"[[PowerBook 500 series|540]]"
+    color:500 from:05/16/1994 till:08/16/1995 text:"[[PowerBook 500 series|540c]]"
+
+  barset:break
+    $skip
+    color:x300 from:08/28/1995 till:02/01/1997 text:"[[PowerBook Duo|2300c]]"
+    $skip
+    $skip
+    color:100 from:08/28/1995 till:09/01/1996 text:"[[PowerBook 190|190/cs]]" shift: (-1,-5)
+    color:x300 from:08/28/1995 till:09/01/1996 text:"[[PowerBook 5300|5300/c/s/e]]" shift: (-5,-5)
+    $skip
+    color:500a from:05/30/1995 till:04/01/1996 text:"[[PowerBook 500 series|550c]]"
+
+  barset:break
+    $skip
+    color:x400 from:05/08/1997 till:12/31/1998 text:"[[PowerBook 2400c|2400c]]"
+    $skip
+    color:x400 from:11/20/1996 till:05/06/1998 text:"[[PowerBook 1400|1400c/cs]]"
+    $skip
+    color:x400 from:02/17/1997 till:03/14/1998 text:"[[PowerBook 3400c|3400c]]"
+
+  barset:break
+    $skip
+    $skip
+    $skip
+    $skip
+    color:pbg3 from:11/10/1997 till:03/14/1998 text:"[[PowerBook G3|12” PB G3]]"   # Kanga
+
+  barset:break
+    $skip
+    $skip
+    $skip
+    $skip
+    color:pbg3a from:05/06/1998 till:09/01/1998 #Wallstreet
+    color:pbg3a from:05/06/1998 till:09/01/1998 text:"[[PowerBook G3|13” PB G3]]"
+    color:pbg3a from:05/06/1998 till:09/01/1998 text:"[[PowerBook G3|14” PB G3]]"
+
+  barset:break
+    $skip
+    $skip
+    $skip
+    $skip
+    $skip
+    $skip
+    color:pbg3 from:09/01/1998 till:05/10/1999 #PDQ
+
+  barset:break
+    color:ibg3 from:07/21/1999 till:04/30/2001 text:"[[iBook Clamshell|12” iBook]]"
+    $skip
+    color:ibg3 from:02/16/2000 till:04/30/2001 text:"[[iBook Clamshell|12” iBook SE]]"  shift: (-10,-5)
+    $skip
+    $skip
+    $skip
+    color:pbg3a from:05/10/1999 till:02/16/2000 #Bronze Lombard
+
+  barset:break
+    $skip
+    $skip
+    $skip
+    $skip
+    $skip
+    $skip
+    color:pbg3 from:02/16/2000 till:01/09/2001 #Pismo
+
+  barset:break
+    color:ibg4 from:05/01/2001 till:10/21/2003 text:"[[iBook (white)|White]]"
+    $skip
+    color:ibg4 from:01/07/2002 till:10/21/2003 text:"[[iBook (white)|14” iBook]]"
+    $skip
+    $skip
+    $skip
+    color:pbg4 from:01/09/2001 till:09/16/2003 text:"[[PowerBook G4|15” PB G4]]"
+
+  barset:break
+    color:ibg3 from:10/22/2003 till:05/16/2006 text:"[[iBook G4|G4]]"
+    $skip
+    color:ibg3 from:10/22/2003 till:05/16/2006 text:"[[iBook G4|G4]]"
+    $skip
+    color:pbg4a from:01/07/2003 till:04/16/2006 text:"[[PowerBook G4|12” PB G4 Aluminum]]"
+    $skip
+    color:pbg4a from:09/16/2003 till:02/14/2006 text:"[[PowerBook G4|Aluminum]]"
+    $skip
+    color:pbg4a from:01/07/2003 till:04/24/2006 text:"[[PowerBook G4|17” PB G4 Aluminum]]"
+
+  barset:break
+    color:mb1 from:05/16/2006 till:10/20/2009 text:"[[MacBook (2006–2012)|13” MB]]"
+    $skip
+    $skip
+    $skip
+    $skip
+    $skip
+    color:mbp1 from:02/14/2006 till:10/14/2008 text:"[[MacBook Pro (Intel-based)|15” MBP]]"
+    $skip
+    color:mbp1 from:04/24/2006 till:01/06/2009 text:"[[MacBook Pro (Intel-based)|17” MBP]]"
+
+  barset:break
+    $skip
+    $skip
+    color:mba1 from:02/01/2008 till:10/19/2010 text:"[[MacBook Air (Intel-based)|13” MBA]]"
+    $skip
+    color:mb1 from:10/14/2008 till:06/08/2009 text:"[[MacBook (2006–2012)|13” MB Aluminum]]" shift: (-60,-5)
+    $skip
+    color:mbp2 from:10/14/2008 till:10/22/2013 text:"[[MacBook Pro (Intel-based)|Unibody]]"
+    $skip
+    color:mbp2 from:01/06/2009 till:06/09/2012 text:"[[MacBook Pro (Intel-based)|Unibody]]"
+
+  barset:break
+    color:mb2 from:10/20/2009 till:07/20/2011 text:"[[MacBook (2006–2012)|Polycarbonate Unibody]]"
+    color:mba2 from:10/20/2010 till:10/27/2016 text:"[[MacBook Air (Intel-based)|11” MBA]]"
+    color:mba2 from:10/20/2010 till:07/09/2019 text:"[[MacBook Air (Intel-based)|Tapered Unibody]]"
+    $skip
+    color:mbp2 from:06/08/2009 till:10/27/2016 text:"[[MacBook Pro (Intel-based)|MBP Unibody]]"
+
+  barset:break
+    color:mb1 from:04/10/2015 till:04/19/2016 text:"[[12-inch MacBook|12” MB Retina]]"
+    $skip
+    $skip
+    $skip
+    $skip
+    color:mbp2 from:10/23/2012 till:06/05/2017 text:"[[MacBook Pro (Intel-based)|13” MBP Retina]]"
+    $skip
+    $skip
+    color:mbp1 from:06/09/2012 till:07/12/2018 text:"[[MacBook Pro (Intel-based)|15” MBP Retina]]"
+
+  barset:break
+    color:mb2 from:04/19/2016 till:06/05/2017
+    color:mba1 from:10/30/2018 till:11/16/2020 text:"[[MacBook Air (Intel-based)|13” MBA Retina]]" shift: (-15,-5)
+    $skip
+    $skip
+    color:mbp1 from:10/27/2016 till:11/10/2020 text:"[[MacBook Pro (Intel-based)|Touch Bar (Two Ports)]]"
+    $skip
+    color:mbp1 from:10/27/2016 till:10/18/2021 text:"[[MacBook Pro (Intel-based)|13” MBP Touch Bar (Four Ports)]]"
+    color:mbp1 from:10/27/2016 till:11/13/2019 text:"[[MacBook Pro (Intel-based)|15” MBP Touch Bar]]"
+
+  barset:break
+    color:mb1 from:06/05/2017 till:07/09/2019
+    $skip
+    $skip
+    $skip
+    $skip
+    $skip
+    $skip
+    color:mbp2 from:11/13/2019 till:10/18/2021 text:"[[MacBook Pro (Intel-based)|16”]]"
+
+  barset:break
+    $skip
+    color:mba3 from:11/17/2020 till:03/08/2024 text:"[[MacBook Air (Apple silicon)|M1]]"
+    $skip
+    $skip
+    color:mbp3 from:11/17/2020 till:06/06/2022 text:"[[MacBook Pro (Apple silicon)|M1]]"
+    $skip
+    color:mbp3 from:10/26/2021 till:$now text:"[[MacBook Pro (Apple silicon)|14” M-series Pro/Max]]"
+    color:mbp3 from:10/26/2021 till:$now text:"[[MacBook Pro (Apple silicon)|M-series Pro/Max]]"
+
+  barset:break
+    $skip
+    $skip
+    color:mba4 from:07/15/2022 till:$now text:"[[MacBook Air (Apple silicon)|13” MBA]]"
+    color:mba3 from:06/13/2023 till:$now text:"[[MacBook Air (Apple silicon)|15” MBA]]
+    color:mbp4 from:06/06/2022 till:10/30/2023 text:"[[MacBook Pro (Apple silicon)|M2]]"
+
+  barset:break
+    $skip
+    $skip
+    $skip
+    $skip
+    color:mbp3 from:10/30/2023 till:$now text:"[[MacBook Pro (Apple silicon)|14” M-series]]"
+
+  barset:break
+    $skip
+    $skip
+    color:current from:$now till:$later
+    color:current from:$now till:$later
+    color:current from:$now till:$later
+    $skip
+    color:current from:$now till:$later
+    color:current from:$now till:$later
+
+  barset:reference
+    color:reference from:start till:04/01/1994 text:"[[Compact Macintosh|< Compact Macintoshes]]"
+  barset:break
+    color:reference2 from:04/02/1994 till:11/01/1997 text:"[[Power Macintosh]]"
+  barset:break
+    color:reference from:11/02/1997 till:08/30/1999 text:"[[Power Macintosh G3|PM G3]]"
+  barset:break
+    color:reference2 from:08/31/1999 till:06/23/2003 text:"[[Power Mac G4]]"
+  barset:break
+    color:reference from:06/24/2003 till:08/06/2006 text:"[[Power Mac G5]]"
+  barset:break
+    color:reference2 from:08/07/2006 till:06/29/2007 text:"[[Mac Pro]]" shift:(-5,-5)
+  barset:break
+    color:reference from:06/29/2007 till:04/03/2010 text:"[[iPhone]]"
+  barset:break
+    color:reference2 from:04/03/2010 till:04/24/2015 text:"[[iPad]]"
+  barset:break
+    color:reference from:04/24/2015 till:12/14/2017 text:"[[Apple Watch|Watch]]"
+  barset:break
+    color:reference2 from:12/14/2017 till:11/17/2020 text:"[[iMac Pro]]"
+  barset:break
+    color:reference from:11/17/2020 till:end text:"[[Mac transition to Apple silicon|Apple silicon]]"
