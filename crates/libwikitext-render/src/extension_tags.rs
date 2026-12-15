@@ -548,12 +548,61 @@ fn graph(
     state: &mut State<'_, '_, '_>,
     arguments: &ExtensionTag<'_, '_, '_>,
 ) -> Result {
+    // The graph extension used TRY_FIXING | STRIP_COMMENTS.
+    // TRY_FIXING would run `preg_replace('/,([ \t]*[}\]][^"\r\n]*([\r\n]|$)|[ \t]*[\r\n][ \t\r\n]*[}\]])/', '$1', $value, -1, $count)`
+    // if the value failed to parse as JSON to eliminate trailing commas
+    let body = strip_comments(arguments.body()).map_err(|err| Error::Extension(Box::new(err)))?;
+
     // Possible attributes: fallback, fallbackWidth
-    let result = vega2_rs::spec_to_svg(arguments.body(), state.statics.base_time)
+    let result = vega2_rs::spec_to_svg(&body, state.statics.base_time)
         .map_err(|err| Error::Extension(Box::new(err)))?;
     write!(out, "{result}")?;
     Ok(OutputMode::Html)
 }
+
+/// Strips JavaScript-style comments from a JSON string using the MediaWiki
+/// algorithm.
+fn strip_comments(input: &str) -> Result<Cow<'_, str>, peg::error::ParseError<peg::str::LineCol>> {
+    let mut out = String::new();
+    let mut cursor = 0;
+    // TODO: For most accurate error reporting of line numbers from the
+    // downstream parser, this should also emit newlines in multiline comments.
+    while cursor != input.len() {
+        let (chunk, end) = strip_comments::part(&input[cursor..]).map_err(|mut err| {
+            err.location = peg::Parse::position_repr(input, cursor + err.location.offset);
+            err
+        })?;
+
+        if end == input.len() && out.is_empty() {
+            return Ok(Cow::Borrowed(input));
+        }
+
+        // This could be more efficient by not allocating unless there are 2+
+        // chunks, but I could also do something better with my time
+        out += chunk;
+        cursor += end;
+    }
+
+    Ok(Cow::Owned(out))
+}
+
+peg::parser! {grammar strip_comments() for str {
+    #[no_eof]
+    pub rule part() -> (&'input str, usize)
+    = (comment() / ![_]) p:position!() { ("", p) }
+    / c:$(code()) p:position!() { (c, p) }
+
+    rule code()
+    = (string() / (!comment() [_]))+
+
+    rule string()
+    = "\"" ("\\\"" / [^'"'])* "\""
+
+    rule comment()
+    = "//" [^'\n']* &("\n" / ![_])
+    // MW did not care if the last multiline comment was malformed
+    / "/*" (!"*/" [_])* ("*/" / ![_])
+}}
 
 /// The `<indicator>` extension tag.
 /// <https://www.mediawiki.org/wiki/Help:Page_status_indicators>
