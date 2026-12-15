@@ -134,7 +134,7 @@ impl Surrogate<Error> for ExpandTemplates<'_> {
             &extension_tags::InArgs::Wikitext(attributes),
             content,
         )? {
-            Some(Either::Left(marker)) => state.strip_markers.push(&mut self.out, &name, marker),
+            Some(Either::Left(marker)) => state.strip_markers.push(self.out, &name, marker),
             Some(Either::Right(raw)) => write!(self.out, "{raw}")?,
             None => {}
         }

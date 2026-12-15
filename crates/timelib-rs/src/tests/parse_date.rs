@@ -1266,7 +1266,7 @@ fn bugs_38() {
 
 #[test]
 fn bugs_39() {
-    assert!(!test_parse("nextyear").errors.is_empty());
+    assert_ne!(test_parse("nextyear").errors, []);
 }
 
 #[test]
@@ -1560,17 +1560,17 @@ fn combined_18() {
 
 #[test]
 fn common_00() {
-    assert!(test_parse("now").errors.is_empty());
+    assert_eq!(test_parse("now").errors, []);
 }
 
 #[test]
 fn common_01() {
-    assert!(test_parse("NOW").errors.is_empty());
+    assert_eq!(test_parse("NOW").errors, []);
 }
 
 #[test]
 fn common_02() {
-    assert!(test_parse("noW").errors.is_empty());
+    assert_eq!(test_parse("noW").errors, []);
 }
 
 #[test]
@@ -3912,7 +3912,7 @@ fn relative_16() {
 
 #[test]
 fn relative_17() {
-    assert!(test_parse("0 second").errors.is_empty());
+    assert_eq!(test_parse("0 second").errors, []);
 }
 
 #[test]
@@ -6271,21 +6271,21 @@ fn gh_124a() {
 #[test]
 fn ozfuzz_27360() {
     let t = test_parse("@10000000000000000000 2SEC");
-    assert!(!t.errors.is_empty());
+    assert_ne!(t.errors, []);
     // assert_eq!(errors->error_messages[0].error_code, TIMELIB_ERR_NUMBER_OUT_OF_RANGE);
 }
 
 #[test]
 fn ozfuzz_33011() {
     let t = test_parse("@21641666666666669708sun");
-    assert!(!t.errors.is_empty());
+    assert_ne!(t.errors, []);
     // assert_eq!(errors->error_messages[0].error_code, TIMELIB_ERR_NUMBER_OUT_OF_RANGE);
 }
 
 #[test]
 fn ozfuzz_55330() {
     let t = test_parse("@-25666666666666663653");
-    assert!(!t.errors.is_empty());
+    assert_ne!(t.errors, []);
     // assert_eq!(errors->error_messages[0].error_code, TIMELIB_ERR_NUMBER_OUT_OF_RANGE);
 }
 

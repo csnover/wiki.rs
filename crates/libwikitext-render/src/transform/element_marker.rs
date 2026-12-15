@@ -86,7 +86,7 @@ impl<S: Sink> Sink for EmptyMarker<S> {
     fn tag_attribute_start(&mut self, name: &str) {
         if let Some(last) = self.last.take() {
             self.next.tag_start(last);
-            debug_assert!(self.ws_buffer.is_empty());
+            debug_assert_eq!(self.ws_buffer, "");
         }
         self.next.tag_attribute_start(name);
     }

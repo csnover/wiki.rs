@@ -239,26 +239,22 @@ impl<'s> DataRef<'s> {
                 // mark is used in a group, because each group data is
                 // different.
                 let (mark, ref node) = node.mark(name)?;
-                Cow::Owned(
-                    mark.propset(PropsetKind::Enter)
-                        .map(|propset| {
-                            node.for_each_item()
-                                .map(|ref node| {
-                                    let mut item = propset.to_value(node);
-                                    // TODO: This is gross, it clones a bunch of
-                                    // data. Avoid doing this by making everything
-                                    // get item data through a function on Node
-                                    // instead of directly from node.item so that
-                                    // `datum` can be proxied everywhere. (Or
-                                    // encapsulate `node.item` in another type I
-                                    // guess.)
-                                    item.insert("datum", node.item.clone());
-                                    item
-                                })
-                                .collect::<Vec<_>>()
+                Cow::Owned(mark.propset(PropsetKind::Enter).map_or_default(|propset| {
+                    node.for_each_item()
+                        .map(|ref node| {
+                            let mut item = propset.to_value(node);
+                            // TODO: This is gross, it clones a bunch of
+                            // data. Avoid doing this by making everything
+                            // get item data through a function on Node
+                            // instead of directly from node.item so that
+                            // `datum` can be proxied everywhere. (Or
+                            // encapsulate `node.item` in another type I
+                            // guess.)
+                            item.insert("datum", node.item.clone());
+                            item
                         })
-                        .unwrap_or_default(),
-                )
+                        .collect::<Vec<_>>()
+                }))
             }
         })
     }

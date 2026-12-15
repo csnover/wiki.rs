@@ -62,7 +62,7 @@ where
     #[must_use]
     fn owned_or_else<F, T>(self, other: T, f: F) -> T
     where
-        F: for<'b> FnOnce(<B as ToOwned>::Owned) -> T;
+        F: FnOnce(<B as ToOwned>::Owned) -> T;
 
     /// Makes a new `Cow` using a fallible `Cow`-returning callback. If `self`
     /// is `Cow::Borrowed` and `f` returns `Cow::Borrowed`, the borrow is
@@ -141,7 +141,7 @@ where
 
     fn owned_or_else<F, T>(self, other: T, f: F) -> T
     where
-        F: for<'b> FnOnce(<B as ToOwned>::Owned) -> T,
+        F: FnOnce(<B as ToOwned>::Owned) -> T,
     {
         match self {
             Cow::Borrowed(_) => other,

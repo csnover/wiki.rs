@@ -131,6 +131,7 @@ impl<'s> Scale<'s> {
                 };
 
                 self.with_ordinal_range(node, invert, |range| {
+                    #[expect(clippy::redundant_else, reason = "both branches must be implemented")]
                     if range.is_empty() {
                         todo!("empty range")
                     } else {
@@ -233,11 +234,7 @@ impl<'s> Scale<'s> {
     fn cached_range(&self, node: &Node<'s, '_>) -> RefMut<'_, CachedRange<'s>> {
         RefMut::map(self.range_cache.borrow_mut(), |cache| {
             cache.get_or_insert_with(|| {
-                let mut range = self
-                    .range
-                    .as_ref()
-                    .map(|range| range.get(node))
-                    .unwrap_or_default();
+                let mut range = self.range.as_ref().map_or_default(|range| range.get(node));
 
                 range_override(
                     &mut range,
@@ -448,8 +445,7 @@ impl<'s> Scale<'s> {
                 let domain = self
                     .domain
                     .as_ref()
-                    .map(|domain| domain.get(node))
-                    .unwrap_or_default();
+                    .map_or_default(|domain| domain.get(node));
 
                 let domain = match self.kind {
                     Kind::Ordinal { .. } => domain,

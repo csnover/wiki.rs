@@ -1984,7 +1984,7 @@ impl<'s> Treemap<'s> {
 
     /// The default value for [`Self::ratio`].
     fn default_ratio() -> f64 {
-        0.5 * (1.0 + 5.0_f64.sqrt())
+        1.0_f64.midpoint(5.0_f64.sqrt())
     }
 
     /// The default value for [`Self::round`].

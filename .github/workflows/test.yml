@@ -29,7 +29,7 @@ jobs:
         run: cargo clippy --all-targets -- -D warnings
         working-directory: ./crates
       - name: Build documentation
-        run: cargo doc --document-private-items
+        run: cargo doc --no-deps --document-private-items
         working-directory: ./crates
       - name: Build workspace
         run: cargo build

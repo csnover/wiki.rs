@@ -1306,7 +1306,7 @@ fn r#ref(
 /// <https://www.mediawiki.org/wiki/Special:MyLanguage/Extension:Cite>
 fn references(
     out: &mut String,
-    mut state: &mut State<'_, '_, '_>,
+    state: &mut State<'_, '_, '_>,
     arguments: &ExtensionTag<'_, '_, '_>,
 ) -> Result {
     let group = arguments
@@ -1324,7 +1324,7 @@ fn references(
     // inside refs, and that sounds like a cursed thing to have to think about.
     if arguments.body.is_some() {
         state.globals.references.stack.push(group.clone());
-        let mut state = scopeguard::guard(&mut state, |state| {
+        let mut state = scopeguard::guard(&mut *state, |state| {
             state.globals.references.stack.pop();
         });
         arguments.eval_body(&mut state)?;

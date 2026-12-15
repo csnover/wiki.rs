@@ -181,28 +181,26 @@ fn table_insert_impl<'gc>(
     mut stack: Stack<'gc, '_>,
 ) -> Result<CallbackReturn<'gc>, VmError<'gc>> {
     let table: Table<'gc>;
-    let index: Option<i64>;
     let value: Value<'gc>;
-    match stack.len() {
+    let index = match stack.len() {
         0..=1 => return Err("Missing arguments to insert".into_value(ctx).into()),
         2 => {
             (table, value) = stack.consume(ctx)?;
-            index = None;
+            None
         }
         _ => {
             let i: i64;
             // Index must not be nil
             (table, i, value) = stack.consume(ctx)?;
-            index = Some(i);
+            Some(i)
         }
-    }
-    let length;
+    };
 
     let metatable = table.metatable();
     let use_fallback = metatable.is_some_and(|mt| !mt.get_value(ctx, MetaMethod::Len).is_nil());
 
-    if use_fallback {
-        length = None;
+    let length = if use_fallback {
+        None
     } else {
         // Try the fast path
         match extras::array_insert_shift(
@@ -224,16 +222,14 @@ fn table_insert_impl<'gc>(
 
                 return Ok(CallbackReturn::Return);
             }
-            (extras::RawArrayOpResult::Possible, len) => {
-                length = Some(len);
-            }
+            (extras::RawArrayOpResult::Possible, len) => Some(len),
             (extras::RawArrayOpResult::Failed, _) => {
                 return Err("Invalid index passed to table.insert"
                     .into_value(ctx)
                     .into());
             }
         }
-    }
+    };
 
     // Fast path failed, fall back to direct indexing
     let s = async_sequence(&ctx, |locals, mut seq| {

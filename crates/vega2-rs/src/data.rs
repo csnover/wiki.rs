@@ -533,7 +533,9 @@ impl<'s> FieldType<'s> {
             }
             Self::Number => Value::Number(value.into_f64().into()),
             Self::String => Value::Str(value.into_string()),
-            Self::Other(s) => {
+            Self::Other(s) =>
+            {
+                #[expect(clippy::redundant_else, reason = "both branches must be implemented")]
                 if let Some(p) = s.strip_prefix("date:") {
                     todo!("explicit date format parsing '{p}'")
                 } else {

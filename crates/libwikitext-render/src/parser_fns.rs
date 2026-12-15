@@ -999,7 +999,7 @@ mod string {
         state: &mut State<'_, '_, '_>,
         arguments: &IndexedArgs<'_, '_, '_>,
     ) -> Result {
-        let value = arguments.eval(state, 0)?.map(trim_kill).unwrap_or_default();
+        let value = arguments.eval(state, 0)?.map_or_default(trim_kill);
 
         let delim = trim_kill_or(arguments.eval(state, 1)?, " ");
 
@@ -1360,7 +1360,7 @@ mod string {
         state: &mut State<'_, '_, '_>,
         arguments: &IndexedArgs<'_, '_, '_>,
     ) -> Result {
-        let title = arguments.eval(state, 0)?.map(trim).unwrap_or_default();
+        let title = arguments.eval(state, 0)?.map_or_default(trim);
         let Ok(title) = Title::new(state.statics.db.config(), &title, None) else {
             return Ok(());
         };
@@ -2454,7 +2454,7 @@ fn trim_kill(value: Cow<'_, str>) -> Cow<'_, str> {
 /// Trims whitespace and removes strip markers from the value. If the result is
 /// an empty string, `default` is returned instead.
 fn trim_kill_or<'a>(value: Option<Cow<'a, str>>, default: &'static str) -> Cow<'a, str> {
-    let value = value.map(trim_kill).unwrap_or_default();
+    let value = value.map_or_default(trim_kill);
     if value.is_empty() {
         Cow::Borrowed(default)
     } else {

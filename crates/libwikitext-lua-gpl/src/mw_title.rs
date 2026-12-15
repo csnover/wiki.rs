@@ -173,7 +173,7 @@ where
                 .map_or("wikitext", |article| article.model())
                 .as_bytes()),
             exists = article.is_some(),
-            id = i64::try_from(article.map(Article::id).unwrap_or_default())?,
+            id = i64::try_from(article.map_or_default(Article::id))?,
             isRedirect = article.is_some_and(|article| article.redirect().is_some()),
         })
     }

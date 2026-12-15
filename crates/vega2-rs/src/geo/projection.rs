@@ -436,7 +436,7 @@ fn airy(point: Vec2, big_b: f64) -> Vec2 {
     let e = if 1.0 - cos_z == 0.0 {
         -0.5
     } else {
-        (0.5 * (1.0 + cos_z)).ln() / (1.0 - cos_z)
+        1.0_f64.midpoint(cos_z).ln() / (1.0 - cos_z)
     };
     let scale = -(e + big_b / (1.0 + cos_z));
     Vec2::new(cos_p * sin_l, sin_p) * scale
@@ -1248,7 +1248,7 @@ fn elliptic_fi(Vec2 { x: phi, y: psi }: Vec2, m: f64) -> Vec2 {
         let cot_phi2 = (r.tan() * r.tan()).recip();
         let b = -(cot_phi2 + m * (sinh_psi * sinh_psi * csc_phi * csc_phi) - 1.0 + m);
         let c = (m - 1.0) * cot_phi2;
-        let cot_lambda2 = 0.5 * (-b + (b * b - 4.0 * c).sqrt());
+        let cot_lambda2 = (-b).midpoint((b * b - 4.0 * c).sqrt());
         Vec2::new(
             elliptic_f((cot_lambda2.sqrt().recip()).atan(), m) * zsignum(phi),
             elliptic_f(
@@ -1597,7 +1597,7 @@ fn gringorten_hexadecant(point: Vec2) -> Vec2 {
 
         let mut x1 = x;
         let mut x0 = 0.5 * x;
-        x = 0.5 * (x0 + x1);
+        x = x0.midpoint(x1);
         for _ in 0..50 {
             let g = (a2 - x * x).sqrt();
             let f = (x * (zeta + mu * g) + nu * clamp_asin(x / a)) - lamda;
@@ -1609,7 +1609,7 @@ fn gringorten_hexadecant(point: Vec2) -> Vec2 {
             } else {
                 x1 = x;
             }
-            x = 0.5 * (x0 + x1);
+            x = x0.midpoint(x1);
             if (x1 - x0).abs() <= EPSILON {
                 break;
             }
@@ -1998,7 +1998,7 @@ fn lagrange(point: Vec2, big_n: f64) -> Vec2 {
     let sin_p = point.y.sin();
     let v = ((1.0 + sin_p) / (1.0 - sin_p)).powf(big_n / 2.0);
     let (sin_l, cos_l) = (point.x * big_n).sin_cos();
-    let c = 0.5 * (v + v.recip()) + cos_l;
+    let c = v.midpoint(v.recip()) + cos_l;
     Vec2::new(2.0 * sin_l / c, (v - v.recip()) / c)
 }
 

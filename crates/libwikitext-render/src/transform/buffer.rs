@@ -140,7 +140,7 @@ impl Buffer {
 }
 
 impl core::fmt::Debug for Buffer {
-    fn fmt(&self, mut f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         struct NullSink;
         impl Sink for NullSink {
             fn comment_end(&mut self) {}
@@ -160,7 +160,7 @@ impl core::fmt::Debug for Buffer {
         }
 
         write!(f, "Buffer(")?;
-        self.write_into(&mut Debugger::new(&mut f, NullSink), false);
+        self.write_into(&mut Debugger::new(&mut *f, NullSink), false);
         write!(f, ")")
     }
 }
