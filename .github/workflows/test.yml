@@ -1,0 +1,41 @@
+name: Rust Build and Test
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - '[0-9]+.[0-9]+'
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+        with:
+          toolchain: stable
+          components: clippy, rustfmt
+      - name: Check formatting
+        run: cargo fmt -- --check
+        working-directory: ./crates
+      - name: Run clippy
+        run: cargo clippy --all-targets -- -D warnings
+        working-directory: ./crates
+      - name: Build documentation
+        run: cargo doc --document-private-items
+        working-directory: ./crates
+      - name: Build workspace
+        run: cargo build
+        working-directory: ./crates
+      # Testing is separated just to more clearly differentiate in the CI
+      # whether the build failed or a test failed
+      - name: Run tests
+        run: cargo test
+        working-directory: ./crates
