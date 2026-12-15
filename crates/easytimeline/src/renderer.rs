@@ -450,7 +450,36 @@ fn draw_legend<TFn: TranslateFn>(r: &mut Renderer<'_, TFn>) -> Result<()> {
     const MARGIN: f64 = SWATCH_SIZE + 8.0;
 
     let font_size = FontSize::Small;
-    let line_height = font_size.line_height();
+    let text_box_height = font_size.line_height();
+
+    let x = r.legend.left.map_or_else(
+        || {
+            if r.legend.position == LegendPosition::Right {
+                r.plot_area.right() + MARGIN
+            } else {
+                r.plot_area.left()
+            }
+        },
+        |left| left.into_abs(r.image_dims.width()),
+    );
+
+    let y = r.legend.top.map_or_else(
+        || match r.legend.position {
+            LegendPosition::Bottom => r.plot_area.bottom() + MARGIN * 2.0,
+            LegendPosition::Top => r.image_dims.height() - MARGIN,
+            LegendPosition::Right => r.plot_area.top() - MARGIN,
+        },
+        |top| r.image_dims.height() - top.into_abs(r.image_dims.height()),
+    );
+
+    let line_height = text_box_height + 4.0;
+
+    #[expect(
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        reason = "truncation is intentional; value is unsigned"
+    )]
+    let max_per_column = (((r.image_dims.height() - y).max(0.0) / line_height) as usize).max(1);
 
     let columns = if let Some(columns) = r.legend.columns {
         usize::from(columns)
@@ -465,38 +494,12 @@ fn draw_legend<TFn: TranslateFn>(r: &mut Renderer<'_, TFn>) -> Result<()> {
         3
     };
 
-    let x = r.legend.left.map_or_else(
-        || {
-            if r.legend.position == LegendPosition::Right {
-                r.plot_area.right() + MARGIN
-            } else {
-                0.0
-            }
-        },
-        |left| left.into_abs(r.image_dims.width()),
-    );
-
-    let y = r.legend.top.map_or_else(
-        || match r.legend.position {
-            LegendPosition::Bottom => r.plot_area.bottom() + MARGIN * -2.0,
-            LegendPosition::Top => r.image_dims.height() - MARGIN,
-            LegendPosition::Right => r.plot_area.top() - MARGIN,
-        },
-        |top| r.image_dims.height() - top.into_abs(r.image_dims.height()),
-    );
-
+    let per_column = r.legends.len().div_ceil(columns).min(max_per_column);
+    let columns = columns.max(r.legends.len().div_ceil(max_per_column));
     let column_width = r.legend.column_width.map_or_else(
         || (r.plot_area.width() - MARGIN) / columns as f64,
         |w| w.into_abs(r.image_dims.width()),
     );
-
-    #[expect(
-        clippy::cast_possible_truncation,
-        clippy::cast_sign_loss,
-        reason = "truncation is intentional; value is unsigned"
-    )]
-    let max_per_column = (((r.image_dims.height() - y).max(0.0) / line_height) as usize).max(1);
-    let per_column = r.legends.len().div_ceil(columns).min(max_per_column);
 
     let mut dx = 0.0;
     let mut dy = 0.0;
@@ -516,7 +519,7 @@ fn draw_legend<TFn: TranslateFn>(r: &mut Renderer<'_, TFn>) -> Result<()> {
             alignment: Alignment::Start,
             color: text_color,
             font_size,
-            line_height: Some(line_height),
+            line_height: Some(text_box_height),
             link: None,
             tabs: &[],
             text,
@@ -531,7 +534,7 @@ fn draw_legend<TFn: TranslateFn>(r: &mut Renderer<'_, TFn>) -> Result<()> {
             dy = 0.0;
             index = 0;
         } else {
-            dy += line_height + 4.0;
+            dy += line_height;
         }
     }
 
